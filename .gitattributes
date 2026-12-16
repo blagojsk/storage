@@ -1,0 +1,6 @@
+# Go sources are always checked out with LF so gofmt is clean on Windows (core.autocrlf would
+# otherwise hand it CRLF and every file would be "unformatted").
+*.go text eol=lf
+go.mod text eol=lf
+go.sum text eol=lf
+*.sh text eol=lf

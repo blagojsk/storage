@@ -1,0 +1,155 @@
+{
+  "valid": [
+    "a",
+    "logo",
+    "organizations/42/logo",
+    "listings/5/3f2c1d2e-0000-4000-8000-000000000000",
+    "a b/c d",
+    "a+b",
+    "dot.in.name",
+    "a/.hidden",
+    "a/b.",
+    "a/..b",
+    "a/b..c",
+    "\u00fcn\u00efc\u00f6d\u00e9/\u043a\u043b\u044e\u0447",
+    "a/\u00a0/b",
+    "emoji/\ud83d\ude00",
+    {
+      "repeat": "a",
+      "times": 1024
+    },
+    {
+      "repeat": "\ud83d\ude00",
+      "times": 512
+    }
+  ],
+  "invalid": [
+    {
+      "key": "",
+      "message": "key must not be empty"
+    },
+    {
+      "key": "/leading",
+      "message": "key must not start with '/', was: /leading"
+    },
+    {
+      "key": "a\\b",
+      "message": "key must not contain a backslash, was: a\\b"
+    },
+    {
+      "key": "a\u0000b",
+      "message": "key must not contain control characters, found U+0000"
+    },
+    {
+      "key": "a\tb",
+      "message": "key must not contain control characters, found U+0009"
+    },
+    {
+      "key": "a\nb",
+      "message": "key must not contain control characters, found U+000A"
+    },
+    {
+      "key": "a\u007fb",
+      "message": "key must not contain control characters, found U+007F"
+    },
+    {
+      "key": "a\u0085b",
+      "message": "key must not contain control characters, found U+0085"
+    },
+    {
+      "key": "a//b",
+      "message": "key must not contain an empty or whitespace-only segment, was: a//b"
+    },
+    {
+      "key": "listings/5/",
+      "message": "key must not contain an empty or whitespace-only segment, was: listings/5/"
+    },
+    {
+      "key": "a/ /b",
+      "message": "key must not contain an empty or whitespace-only segment, was: a/ /b"
+    },
+    {
+      "key": "a/\u2003/b",
+      "message": "key must not contain an empty or whitespace-only segment, was: a/\u2003/b"
+    },
+    {
+      "key": "a/./b",
+      "message": "key must not contain a '.' or '..' segment, was: a/./b"
+    },
+    {
+      "key": "../other-tenant/logo",
+      "message": "key must not contain a '.' or '..' segment, was: ../other-tenant/logo"
+    },
+    {
+      "key": "a/..",
+      "message": "key must not contain a '.' or '..' segment, was: a/.."
+    },
+    {
+      "repeat": "a",
+      "times": 1025,
+      "message": "key must be at most 1024 characters, was: 1025"
+    },
+    {
+      "repeat": "\ud83d\ude00",
+      "times": 513,
+      "message": "key must be at most 1024 characters, was: 1026"
+    }
+  ],
+  "join": [
+    {
+      "segments": [
+        "listings",
+        "42",
+        "photo.jpg"
+      ],
+      "key": "listings/42/photo.jpg"
+    },
+    {
+      "segments": [
+        "only"
+      ],
+      "key": "only"
+    },
+    {
+      "segments": [
+        "a",
+        "b/../c"
+      ],
+      "message": "key must not contain a '.' or '..' segment, was: a/b/../c"
+    },
+    {
+      "segments": [
+        "a",
+        ""
+      ],
+      "message": "key must not contain an empty or whitespace-only segment, was: a/"
+    },
+    {
+      "segments": [],
+      "message": "at least one segment is required"
+    }
+  ],
+  "prefix": [
+    {
+      "key": "a",
+      "prefix": ""
+    },
+    {
+      "key": "a/b",
+      "prefix": "a"
+    },
+    {
+      "key": "organizations/42/logo",
+      "prefix": "organizations/42"
+    }
+  ],
+  "ordering": [
+    "A",
+    "a",
+    "a/b",
+    "a0",
+    "z",
+    "\ud83d\ude00",
+    "\uffff"
+  ]
+}

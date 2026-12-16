@@ -1,0 +1,267 @@
+[
+  {
+    "name": "default mode with no credentials fails startup naming both properties",
+    "withS3": false,
+    "mode": "",
+    "accessKey": "",
+    "secretKey": "",
+    "expect": "startup-failure",
+    "message": "Object storage is not configured. Set storage.s3.access-key and storage.s3.secret-key (STORAGE_S3_ACCESS_KEY and STORAGE_S3_SECRET_KEY), along with storage.s3.endpoint, storage.s3.region and storage.s3.bucket. The bucket must already exist; this library never creates one."
+  },
+  {
+    "name": "required mode with no credentials fails startup",
+    "withS3": false,
+    "mode": "required",
+    "accessKey": "",
+    "secretKey": "",
+    "expect": "startup-failure",
+    "message": "Object storage is not configured. Set storage.s3.access-key and storage.s3.secret-key (STORAGE_S3_ACCESS_KEY and STORAGE_S3_SECRET_KEY), along with storage.s3.endpoint, storage.s3.region and storage.s3.bucket. The bucket must already exist; this library never creates one."
+  },
+  {
+    "name": "optional mode with no credentials starts unavailable",
+    "withS3": false,
+    "mode": "optional",
+    "accessKey": "",
+    "secretKey": "",
+    "expect": "unavailable",
+    "message": "Object storage is not configured. Set storage.s3.access-key and storage.s3.secret-key (STORAGE_S3_ACCESS_KEY and STORAGE_S3_SECRET_KEY), along with storage.s3.endpoint, storage.s3.region and storage.s3.bucket. The bucket must already exist; this library never creates one."
+  },
+  {
+    "name": "the mode is read in any case",
+    "withS3": false,
+    "mode": "OPTIONAL",
+    "accessKey": "",
+    "secretKey": "",
+    "expect": "unavailable",
+    "message": "Object storage is not configured. Set storage.s3.access-key and storage.s3.secret-key (STORAGE_S3_ACCESS_KEY and STORAGE_S3_SECRET_KEY), along with storage.s3.endpoint, storage.s3.region and storage.s3.bucket. The bucket must already exist; this library never creates one."
+  },
+  {
+    "name": "required mode with credentials but no S3 module fails startup",
+    "withS3": false,
+    "mode": "required",
+    "accessKey": "AKIAEXAMPLE",
+    "secretKey": "secret",
+    "expect": "startup-failure",
+    "messageGo": "Object storage credentials are set but no ObjectStorage could be built. Build it with NewFromProperties from the github.com/blagojsk/storage/golang/s3 package - the S3 adapter lives in its own package.",
+    "messageJava": "Object storage credentials are set but no ObjectStorage could be built. Add the net.simonovski:storage-s3 artifact to the classpath — the S3 adapter lives in its own module."
+  },
+  {
+    "name": "optional mode with credentials but no S3 module starts unavailable",
+    "withS3": false,
+    "mode": "optional",
+    "accessKey": "AKIAEXAMPLE",
+    "secretKey": "secret",
+    "expect": "unavailable",
+    "messageGo": "Object storage credentials are set but no ObjectStorage could be built. Build it with NewFromProperties from the github.com/blagojsk/storage/golang/s3 package - the S3 adapter lives in its own package.",
+    "messageJava": "Object storage credentials are set but no ObjectStorage could be built. Add the net.simonovski:storage-s3 artifact to the classpath — the S3 adapter lives in its own module."
+  },
+  {
+    "name": "a blank access key is no credentials",
+    "withS3": false,
+    "mode": "optional",
+    "accessKey": "",
+    "secretKey": "secret",
+    "expect": "unavailable",
+    "message": "Object storage is not configured. Set storage.s3.access-key and storage.s3.secret-key (STORAGE_S3_ACCESS_KEY and STORAGE_S3_SECRET_KEY), along with storage.s3.endpoint, storage.s3.region and storage.s3.bucket. The bucket must already exist; this library never creates one."
+  },
+  {
+    "name": "a blank secret key is no credentials",
+    "withS3": false,
+    "mode": "optional",
+    "accessKey": "AKIAEXAMPLE",
+    "secretKey": "",
+    "expect": "unavailable",
+    "message": "Object storage is not configured. Set storage.s3.access-key and storage.s3.secret-key (STORAGE_S3_ACCESS_KEY and STORAGE_S3_SECRET_KEY), along with storage.s3.endpoint, storage.s3.region and storage.s3.bucket. The bucket must already exist; this library never creates one."
+  },
+  {
+    "name": "whitespace credentials are no credentials",
+    "withS3": false,
+    "mode": "optional",
+    "accessKey": "  ",
+    "secretKey": "  ",
+    "expect": "unavailable",
+    "message": "Object storage is not configured. Set storage.s3.access-key and storage.s3.secret-key (STORAGE_S3_ACCESS_KEY and STORAGE_S3_SECRET_KEY), along with storage.s3.endpoint, storage.s3.region and storage.s3.bucket. The bucket must already exist; this library never creates one."
+  },
+  {
+    "name": "credentials with the S3 module select S3",
+    "withS3": true,
+    "mode": "required",
+    "accessKey": "AKIAEXAMPLE",
+    "secretKey": "secret",
+    "expect": "s3",
+    "s3": {
+      "endpoint": "https://nbg1.your-objectstorage.com",
+      "region": "nbg1",
+      "bucket": "sample-photos"
+    }
+  },
+  {
+    "name": "optional mode with credentials and the S3 module still selects S3",
+    "withS3": true,
+    "mode": "optional",
+    "accessKey": "AKIAEXAMPLE",
+    "secretKey": "secret",
+    "expect": "s3",
+    "s3": {
+      "endpoint": "https://nbg1.your-objectstorage.com",
+      "region": "nbg1",
+      "bucket": "sample-photos"
+    }
+  },
+  {
+    "name": "no credentials with the S3 module in optional mode starts unavailable",
+    "withS3": true,
+    "mode": "optional",
+    "accessKey": "",
+    "secretKey": "",
+    "expect": "unavailable",
+    "s3": {
+      "endpoint": "https://nbg1.your-objectstorage.com",
+      "region": "nbg1",
+      "bucket": "sample-photos"
+    },
+    "message": "Object storage is not configured. Set storage.s3.access-key and storage.s3.secret-key (STORAGE_S3_ACCESS_KEY and STORAGE_S3_SECRET_KEY), along with storage.s3.endpoint, storage.s3.region and storage.s3.bucket. The bucket must already exist; this library never creates one."
+  },
+  {
+    "name": "no credentials with the S3 module in required mode fails startup",
+    "withS3": true,
+    "mode": "required",
+    "accessKey": "",
+    "secretKey": "",
+    "expect": "startup-failure",
+    "s3": {
+      "endpoint": "https://nbg1.your-objectstorage.com",
+      "region": "nbg1",
+      "bucket": "sample-photos"
+    },
+    "message": "Object storage is not configured. Set storage.s3.access-key and storage.s3.secret-key (STORAGE_S3_ACCESS_KEY and STORAGE_S3_SECRET_KEY), along with storage.s3.endpoint, storage.s3.region and storage.s3.bucket. The bucket must already exist; this library never creates one."
+  },
+  {
+    "name": "a blank bucket with credentials is refused by name",
+    "withS3": true,
+    "mode": "required",
+    "accessKey": "AKIAEXAMPLE",
+    "secretKey": "secret",
+    "expect": "invalid",
+    "s3": {
+      "endpoint": "https://nbg1.your-objectstorage.com",
+      "region": "nbg1",
+      "bucket": ""
+    },
+    "message": "bucket must not be blank"
+  },
+  {
+    "name": "a blank region with credentials is refused by name",
+    "withS3": true,
+    "mode": "required",
+    "accessKey": "AKIAEXAMPLE",
+    "secretKey": "secret",
+    "expect": "invalid",
+    "s3": {
+      "endpoint": "https://nbg1.your-objectstorage.com",
+      "region": "",
+      "bucket": "sample-photos"
+    },
+    "message": "region must not be blank"
+  },
+  {
+    "name": "a blank endpoint with credentials is refused by name",
+    "withS3": true,
+    "mode": "required",
+    "accessKey": "AKIAEXAMPLE",
+    "secretKey": "secret",
+    "expect": "invalid",
+    "s3": {
+      "endpoint": "",
+      "region": "nbg1",
+      "bucket": "sample-photos"
+    },
+    "message": "endpoint must not be blank"
+  },
+  {
+    "name": "an endpoint without a scheme with credentials is refused by name",
+    "withS3": true,
+    "mode": "required",
+    "accessKey": "AKIAEXAMPLE",
+    "secretKey": "secret",
+    "expect": "invalid",
+    "s3": {
+      "endpoint": "nbg1.your-objectstorage.com",
+      "region": "nbg1",
+      "bucket": "sample-photos"
+    },
+    "message": "endpoint must be a URL with a scheme and a host, was: \"nbg1.your-objectstorage.com\""
+  },
+  {
+    "name": "an unparseable endpoint with credentials is refused by name",
+    "withS3": true,
+    "mode": "required",
+    "accessKey": "AKIAEXAMPLE",
+    "secretKey": "secret",
+    "expect": "invalid",
+    "s3": {
+      "endpoint": "http://[::1",
+      "region": "nbg1",
+      "bucket": "sample-photos"
+    },
+    "message": "endpoint must be a URL with a scheme and a host, was: \"http://[::1\""
+  },
+  {
+    "name": "an endpoint with a backspace and a C1 control is quoted as Go does",
+    "withS3": true,
+    "mode": "required",
+    "accessKey": "AKIAEXAMPLE",
+    "secretKey": "secret",
+    "expect": "invalid",
+    "s3": {
+      "endpoint": "a\bb\u0085c",
+      "region": "nbg1",
+      "bucket": "sample-photos"
+    },
+    "message": "endpoint must be a URL with a scheme and a host, was: \"a\\bb\\u0085c\""
+  },
+  {
+    "name": "an endpoint with an escape, a DEL, a no-break space and a zero-width space is quoted as Go does",
+    "withS3": true,
+    "mode": "required",
+    "accessKey": "AKIAEXAMPLE",
+    "secretKey": "secret",
+    "expect": "invalid",
+    "s3": {
+      "endpoint": "a\u0007\u000b\u007f ​z😀",
+      "region": "nbg1",
+      "bucket": "sample-photos"
+    },
+    "message": "endpoint must be a URL with a scheme and a host, was: \"a\\a\\v\\x7f\\u00a0\\u200bz😀\""
+  },
+  {
+    "name": "a negative presign ttl with credentials is refused by name",
+    "withS3": true,
+    "mode": "required",
+    "accessKey": "AKIAEXAMPLE",
+    "secretKey": "secret",
+    "expect": "invalid",
+    "s3": {
+      "endpoint": "https://nbg1.your-objectstorage.com",
+      "region": "nbg1",
+      "bucket": "sample-photos",
+      "presignTtlSeconds": -300
+    },
+    "messageGo": "presignTtl must be positive, was: -5m0s",
+    "messageJava": "presignTtl must be positive, was: PT-5M"
+  },
+  {
+    "name": "a zero presign ttl with credentials means the default",
+    "withS3": true,
+    "mode": "required",
+    "accessKey": "AKIAEXAMPLE",
+    "secretKey": "secret",
+    "expect": "s3",
+    "s3": {
+      "endpoint": "https://nbg1.your-objectstorage.com",
+      "region": "nbg1",
+      "bucket": "sample-photos",
+      "presignTtlSeconds": 0
+    }
+  }
+]

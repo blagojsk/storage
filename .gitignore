@@ -1,0 +1,10 @@
+.idea/
+*.iml
+*.iws
+.vscode/
+.DS_Store
+*.log
+coverage.out
+.claude/worktrees/
+target/
+logs/

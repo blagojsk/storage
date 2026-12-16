@@ -1,0 +1,1149 @@
+[
+  {
+    "expect": {
+      "rejected": {
+        "format": "UNKNOWN",
+        "message": "The file is empty.",
+        "reason": "UNREADABLE"
+      }
+    },
+    "hex": "",
+    "name": "empty bytes are unreadable",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG"
+      ],
+      "maxBytes": 5242880,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "UNKNOWN",
+        "message": "The file is 75 bytes; at most 10 are allowed.",
+        "reason": "TOO_LARGE"
+      }
+    },
+    "file": "uploads/png-1x1.png",
+    "name": "bytes over the limit are rejected",
+    "rule": {
+      "allowed": [
+        "PNG"
+      ],
+      "maxBytes": 10,
+      "minLongEdge": 0
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "UNKNOWN",
+        "message": "The file is 8 bytes; at most 4 are allowed.",
+        "reason": "TOO_LARGE"
+      }
+    },
+    "hex": "255044462d312e37",
+    "name": "size is checked before the format",
+    "rule": {
+      "allowed": [
+        "PNG"
+      ],
+      "maxBytes": 4,
+      "minLongEdge": 0
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "GIF",
+        "message": "The file is GIF; allowed: JPEG, PNG.",
+        "reason": "UNSUPPORTED_FORMAT"
+      }
+    },
+    "file": "uploads/gif-12x7.gif",
+    "name": "a GIF against a PNG and JPEG rule is refused naming the format",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG"
+      ],
+      "maxBytes": 5242880,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "WEBP",
+        "message": "The file is WEBP; allowed: JPEG, PNG.",
+        "reason": "UNSUPPORTED_FORMAT"
+      }
+    },
+    "hex": "524946460000000057454250",
+    "name": "a WebP against a PNG and JPEG rule is refused",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG"
+      ],
+      "maxBytes": 5242880,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "PDF",
+        "message": "The file is PDF; allowed: JPEG, PNG.",
+        "reason": "UNSUPPORTED_FORMAT"
+      }
+    },
+    "hex": "255044462d312e37",
+    "name": "a PDF against a PNG and JPEG rule is refused",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG"
+      ],
+      "maxBytes": 5242880,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "UNKNOWN",
+        "message": "The file is not a recognised format; allowed: JPEG, PNG.",
+        "reason": "UNSUPPORTED_FORMAT"
+      }
+    },
+    "hex": "68656c6c6f2c20746869732069732074657874",
+    "name": "an unrecognised format is refused",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG"
+      ],
+      "maxBytes": 5242880,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "HEIC",
+        "message": "HEIC photos are not supported — an iPhone produces them by default. Export the photo as a JPEG and upload that.",
+        "reason": "HEIC_UNSUPPORTED"
+      }
+    },
+    "hex": "000000186674797068656963",
+    "name": "a HEIC has its own reason",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG"
+      ],
+      "maxBytes": 5242880,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "PNG",
+        "message": "The image is 1×1; its longest side must be at least 32 pixels.",
+        "reason": "TOO_SMALL"
+      }
+    },
+    "file": "uploads/png-1x1.png",
+    "name": "a one-by-one PNG under the minimum is refused",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG"
+      ],
+      "maxBytes": 5242880,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "JPEG",
+        "message": "The image is 1×1; its longest side must be at least 32 pixels.",
+        "reason": "TOO_SMALL"
+      }
+    },
+    "file": "uploads/jpeg-1x1.jpg",
+    "name": "a one-by-one JPEG under the minimum is refused",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG"
+      ],
+      "maxBytes": 5242880,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "PNG",
+        "message": "The image declares 20000×20000 — 400000000 pixels; at most 50000000 are allowed before it is decoded.",
+        "reason": "TOO_LARGE"
+      }
+    },
+    "hex": "89504e470d0a1a0a0000000d4948445200004e2000004e20080200000000000000",
+    "name": "a header declaring 20000x20000 is refused before it is decoded",
+    "rule": {
+      "allowed": [
+        "PNG"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 0
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "PNG",
+        "message": "The image declares 20000×20000 — 400000000 pixels; at most 50000000 are allowed before it is decoded.",
+        "reason": "TOO_LARGE"
+      }
+    },
+    "hex": "89504e470d0a1a0a0000000d4948445200004e2000004e20080200000000000000",
+    "name": "a bad header checksum does not hide a bomb",
+    "rule": {
+      "allowed": [
+        "PNG"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 0
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "PNG",
+        "message": "The file is not a decodable PNG.",
+        "reason": "UNDECODABLE"
+      }
+    },
+    "hex": "89504e470d0a1a0a0000000d494844520000000a0000000a080200000000000000",
+    "name": "a header declaring exactly the pixel bound clears it and fails the decode",
+    "rule": {
+      "allowed": [
+        "PNG"
+      ],
+      "maxBytes": 1048576,
+      "maxDecodedPixels": 100,
+      "minLongEdge": 0
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "PNG",
+        "message": "The image declares 101×1 — 101 pixels; at most 100 are allowed before it is decoded.",
+        "reason": "TOO_LARGE"
+      }
+    },
+    "hex": "89504e470d0a1a0a0000000d494844520000006500000001080200000000000000",
+    "name": "one pixel over the pixel bound is too large",
+    "rule": {
+      "allowed": [
+        "PNG"
+      ],
+      "maxBytes": 1048576,
+      "maxDecodedPixels": 100,
+      "minLongEdge": 0
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "PNG",
+        "message": "The image declares 1073741824×1073741824 — 1152921504606846976 pixels; at most 50000000 are allowed before it is decoded.",
+        "reason": "TOO_LARGE"
+      }
+    },
+    "hex": "89504e470d0a1a0a0000000d494844524000000040000000080200000000000000",
+    "name": "a pixel count that overflows 32 bits is measured in 64",
+    "rule": {
+      "allowed": [
+        "PNG"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 0
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "PNG",
+        "message": "The file is not a decodable PNG.",
+        "reason": "UNDECODABLE"
+      }
+    },
+    "file": "pixel-undecodable.png",
+    "name": "a real corrupt PNG from a browser is undecodable",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG"
+      ],
+      "maxBytes": 5242880,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "PNG",
+        "message": "The image declares 64×48 — 3072 pixels; at most 3071 are allowed before it is decoded.",
+        "reason": "TOO_LARGE"
+      }
+    },
+    "file": "pixel-undecodable.png",
+    "name": "that corrupt PNG's header is measured before it is decoded",
+    "rule": {
+      "allowed": [
+        "PNG"
+      ],
+      "maxBytes": 1048576,
+      "maxDecodedPixels": 3071,
+      "minLongEdge": 0
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "JPEG",
+        "message": "The file is not a decodable JPEG.",
+        "reason": "UNDECODABLE"
+      }
+    },
+    "file": "uploads/jpeg-corrupt-scan-64x48.jpg",
+    "name": "a JPEG with a readable header and corrupt scan data is undecodable",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG"
+      ],
+      "maxBytes": 5242880,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "PNG",
+        "message": "The file is not a decodable PNG.",
+        "reason": "UNDECODABLE"
+      }
+    },
+    "hex": "89504e4700000000",
+    "name": "a truncated PNG signature is undecodable",
+    "rule": {
+      "allowed": [
+        "PNG"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "PNG",
+        "message": "The file is not a decodable PNG.",
+        "reason": "UNDECODABLE"
+      }
+    },
+    "hex": "89504e470d0a1a0a",
+    "name": "a full PNG signature over zeros is undecodable",
+    "padTo": 2048,
+    "rule": {
+      "allowed": [
+        "PNG"
+      ],
+      "maxBytes": 1048576,
+      "minLongEdge": 0
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "JPEG",
+        "message": "The file is not a decodable JPEG.",
+        "reason": "UNDECODABLE"
+      }
+    },
+    "hex": "ffd8ff",
+    "name": "a JPEG start of image over zeros is undecodable",
+    "padTo": 2048,
+    "rule": {
+      "allowed": [
+        "JPEG"
+      ],
+      "maxBytes": 1048576,
+      "minLongEdge": 0
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "GIF",
+        "message": "The file is not a decodable GIF.",
+        "reason": "UNDECODABLE"
+      }
+    },
+    "hex": "474946383961",
+    "name": "a GIF signature over zeros is undecodable",
+    "padTo": 2048,
+    "rule": {
+      "allowed": [
+        "GIF"
+      ],
+      "maxBytes": 1048576,
+      "minLongEdge": 0
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "BMP",
+        "message": "The file is not a decodable BMP.",
+        "reason": "UNDECODABLE"
+      }
+    },
+    "hex": "424d",
+    "name": "a BMP signature over zeros is undecodable",
+    "padTo": 2048,
+    "rule": {
+      "allowed": [
+        "BMP"
+      ],
+      "maxBytes": 1048576,
+      "minLongEdge": 0
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "TIFF",
+        "message": "The file is not a decodable TIFF.",
+        "reason": "UNDECODABLE"
+      }
+    },
+    "hex": "49492a00",
+    "name": "a little-endian TIFF signature over zeros is undecodable",
+    "padTo": 2048,
+    "rule": {
+      "allowed": [
+        "TIFF"
+      ],
+      "maxBytes": 1048576,
+      "minLongEdge": 0
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "TIFF",
+        "message": "The file is not a decodable TIFF.",
+        "reason": "UNDECODABLE"
+      }
+    },
+    "hex": "4d4d002a",
+    "name": "a big-endian TIFF signature over zeros is undecodable",
+    "padTo": 2048,
+    "rule": {
+      "allowed": [
+        "TIFF"
+      ],
+      "maxBytes": 1048576,
+      "minLongEdge": 0
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "GIF",
+        "message": "The file is not a decodable GIF.",
+        "reason": "UNDECODABLE"
+      }
+    },
+    "file": "uploads/gif-0x0.gif",
+    "name": "a GIF declaring 0×0 is undecodable",
+    "rule": {
+      "allowed": [
+        "GIF"
+      ],
+      "maxBytes": 1048576,
+      "minLongEdge": 0
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "GIF",
+        "message": "The file is not a decodable GIF.",
+        "reason": "UNDECODABLE"
+      }
+    },
+    "file": "uploads/gif-0x7.gif",
+    "name": "a GIF declaring 0×7 is undecodable",
+    "rule": {
+      "allowed": [
+        "GIF"
+      ],
+      "maxBytes": 1048576,
+      "minLongEdge": 0
+    }
+  },
+  {
+    "expect": {
+      "rejected": {
+        "format": "GIF",
+        "message": "The file is not a decodable GIF.",
+        "reason": "UNDECODABLE"
+      }
+    },
+    "file": "uploads/gif-12x0.gif",
+    "name": "a GIF declaring 12×0 is undecodable",
+    "rule": {
+      "allowed": [
+        "GIF"
+      ],
+      "maxBytes": 1048576,
+      "minLongEdge": 0
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "image/png",
+        "format": "PNG",
+        "height": 40,
+        "size": 102,
+        "width": 31
+      }
+    },
+    "file": "uploads/png-31x40.png",
+    "name": "the long edge counts, not the short one",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG"
+      ],
+      "maxBytes": 5242880,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "image/jpeg",
+        "format": "JPEG",
+        "height": 40,
+        "size": 617,
+        "width": 31
+      }
+    },
+    "file": "uploads/jpeg-31x40.jpg",
+    "name": "a JPEG measured on its long edge passes",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG"
+      ],
+      "maxBytes": 5242880,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "image/gif",
+        "format": "GIF",
+        "height": 7,
+        "size": 812,
+        "width": 12
+      }
+    },
+    "file": "uploads/gif-12x7.gif",
+    "name": "a GIF is measured and decoded",
+    "rule": {
+      "allowed": [
+        "GIF"
+      ],
+      "maxBytes": 1048576,
+      "minLongEdge": 0
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "image/bmp",
+        "format": "BMP",
+        "height": 7,
+        "size": 390,
+        "width": 12
+      }
+    },
+    "file": "uploads/bmp-12x7.bmp",
+    "name": "a BMP is measured and decoded",
+    "rule": {
+      "allowed": [
+        "BMP"
+      ],
+      "maxBytes": 1048576,
+      "minLongEdge": 0
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "image/tiff",
+        "format": "TIFF",
+        "height": 7,
+        "size": 530,
+        "width": 12
+      }
+    },
+    "file": "uploads/tiff-12x7.tiff",
+    "name": "a TIFF is measured and decoded",
+    "rule": {
+      "allowed": [
+        "TIFF"
+      ],
+      "maxBytes": 1048576,
+      "minLongEdge": 0
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "image/webp",
+        "format": "WEBP",
+        "height": 0,
+        "size": 12,
+        "width": 0
+      }
+    },
+    "hex": "524946460102030457454250",
+    "name": "sniffs a WebP RIFF container",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG",
+        "GIF",
+        "WEBP",
+        "BMP",
+        "TIFF",
+        "PDF",
+        "HEIC",
+        "AVIF",
+        "UNKNOWN"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "application/pdf",
+        "format": "PDF",
+        "height": 0,
+        "size": 8,
+        "width": 0
+      }
+    },
+    "hex": "255044462d312e37",
+    "name": "sniffs a PDF header",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG",
+        "GIF",
+        "WEBP",
+        "BMP",
+        "TIFF",
+        "PDF",
+        "HEIC",
+        "AVIF",
+        "UNKNOWN"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "image/heic",
+        "format": "HEIC",
+        "height": 0,
+        "size": 12,
+        "width": 0
+      }
+    },
+    "hex": "000000186674797068656963",
+    "name": "sniffs the HEIC brand heic",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG",
+        "GIF",
+        "WEBP",
+        "BMP",
+        "TIFF",
+        "PDF",
+        "HEIC",
+        "AVIF",
+        "UNKNOWN"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "image/heic",
+        "format": "HEIC",
+        "height": 0,
+        "size": 12,
+        "width": 0
+      }
+    },
+    "hex": "000000186674797068656978",
+    "name": "sniffs the HEIC brand heix",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG",
+        "GIF",
+        "WEBP",
+        "BMP",
+        "TIFF",
+        "PDF",
+        "HEIC",
+        "AVIF",
+        "UNKNOWN"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "image/heic",
+        "format": "HEIC",
+        "height": 0,
+        "size": 12,
+        "width": 0
+      }
+    },
+    "hex": "00000018667479706865696d",
+    "name": "sniffs the HEIC brand heim",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG",
+        "GIF",
+        "WEBP",
+        "BMP",
+        "TIFF",
+        "PDF",
+        "HEIC",
+        "AVIF",
+        "UNKNOWN"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "image/heic",
+        "format": "HEIC",
+        "height": 0,
+        "size": 12,
+        "width": 0
+      }
+    },
+    "hex": "000000186674797068656973",
+    "name": "sniffs the HEIC brand heis",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG",
+        "GIF",
+        "WEBP",
+        "BMP",
+        "TIFF",
+        "PDF",
+        "HEIC",
+        "AVIF",
+        "UNKNOWN"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "image/heic",
+        "format": "HEIC",
+        "height": 0,
+        "size": 12,
+        "width": 0
+      }
+    },
+    "hex": "000000186674797068657663",
+    "name": "sniffs the HEIC brand hevc",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG",
+        "GIF",
+        "WEBP",
+        "BMP",
+        "TIFF",
+        "PDF",
+        "HEIC",
+        "AVIF",
+        "UNKNOWN"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "image/heic",
+        "format": "HEIC",
+        "height": 0,
+        "size": 12,
+        "width": 0
+      }
+    },
+    "hex": "000000186674797068657678",
+    "name": "sniffs the HEIC brand hevx",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG",
+        "GIF",
+        "WEBP",
+        "BMP",
+        "TIFF",
+        "PDF",
+        "HEIC",
+        "AVIF",
+        "UNKNOWN"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "image/heic",
+        "format": "HEIC",
+        "height": 0,
+        "size": 12,
+        "width": 0
+      }
+    },
+    "hex": "00000018667479706d696631",
+    "name": "sniffs the HEIC brand mif1",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG",
+        "GIF",
+        "WEBP",
+        "BMP",
+        "TIFF",
+        "PDF",
+        "HEIC",
+        "AVIF",
+        "UNKNOWN"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "image/heic",
+        "format": "HEIC",
+        "height": 0,
+        "size": 12,
+        "width": 0
+      }
+    },
+    "hex": "00000018667479706d736631",
+    "name": "sniffs the HEIC brand msf1",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG",
+        "GIF",
+        "WEBP",
+        "BMP",
+        "TIFF",
+        "PDF",
+        "HEIC",
+        "AVIF",
+        "UNKNOWN"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "image/heic",
+        "format": "HEIC",
+        "height": 0,
+        "size": 12,
+        "width": 0
+      }
+    },
+    "hex": "000000186674797048454943",
+    "name": "sniffs the HEIC brand HEIC",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG",
+        "GIF",
+        "WEBP",
+        "BMP",
+        "TIFF",
+        "PDF",
+        "HEIC",
+        "AVIF",
+        "UNKNOWN"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "image/avif",
+        "format": "AVIF",
+        "height": 0,
+        "size": 12,
+        "width": 0
+      }
+    },
+    "hex": "000000186674797061766966",
+    "name": "sniffs the AVIF brand avif",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG",
+        "GIF",
+        "WEBP",
+        "BMP",
+        "TIFF",
+        "PDF",
+        "HEIC",
+        "AVIF",
+        "UNKNOWN"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "image/avif",
+        "format": "AVIF",
+        "height": 0,
+        "size": 12,
+        "width": 0
+      }
+    },
+    "hex": "000000186674797061766973",
+    "name": "sniffs the AVIF brand avis",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG",
+        "GIF",
+        "WEBP",
+        "BMP",
+        "TIFF",
+        "PDF",
+        "HEIC",
+        "AVIF",
+        "UNKNOWN"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "image/avif",
+        "format": "AVIF",
+        "height": 0,
+        "size": 12,
+        "width": 0
+      }
+    },
+    "hex": "000000186674797041564946",
+    "name": "sniffs the AVIF brand AVIF",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG",
+        "GIF",
+        "WEBP",
+        "BMP",
+        "TIFF",
+        "PDF",
+        "HEIC",
+        "AVIF",
+        "UNKNOWN"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "application/octet-stream",
+        "format": "UNKNOWN",
+        "height": 0,
+        "size": 12,
+        "width": 0
+      }
+    },
+    "hex": "00000018667479706d703432",
+    "name": "sniffs an ftyp container with another brand as unknown",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG",
+        "GIF",
+        "WEBP",
+        "BMP",
+        "TIFF",
+        "PDF",
+        "HEIC",
+        "AVIF",
+        "UNKNOWN"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "application/octet-stream",
+        "format": "UNKNOWN",
+        "height": 0,
+        "size": 12,
+        "width": 0
+      }
+    },
+    "hex": "524946460102030457415645",
+    "name": "sniffs a RIFF WAVE as unknown",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG",
+        "GIF",
+        "WEBP",
+        "BMP",
+        "TIFF",
+        "PDF",
+        "HEIC",
+        "AVIF",
+        "UNKNOWN"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "application/octet-stream",
+        "format": "UNKNOWN",
+        "height": 0,
+        "size": 11,
+        "width": 0
+      }
+    },
+    "hex": "524946462e2e2e2e574542",
+    "name": "sniffs a RIFF header too short for WEBP as unknown",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG",
+        "GIF",
+        "WEBP",
+        "BMP",
+        "TIFF",
+        "PDF",
+        "HEIC",
+        "AVIF",
+        "UNKNOWN"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 32
+    }
+  },
+  {
+    "expect": {
+      "accepted": {
+        "contentType": "application/octet-stream",
+        "format": "UNKNOWN",
+        "height": 0,
+        "size": 3,
+        "width": 0
+      }
+    },
+    "hex": "616263",
+    "name": "sniffs three arbitrary bytes as unknown",
+    "rule": {
+      "allowed": [
+        "PNG",
+        "JPEG",
+        "GIF",
+        "WEBP",
+        "BMP",
+        "TIFF",
+        "PDF",
+        "HEIC",
+        "AVIF",
+        "UNKNOWN"
+      ],
+      "maxBytes": 1024,
+      "minLongEdge": 32
+    }
+  }
+]
