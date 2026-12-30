@@ -41,6 +41,13 @@
             <artifactId>jackson-databind</artifactId>
             <scope>test</scope>
         </dependency>
+        <!-- Named here, or JUnit may choose it; the main code must not use it. -->
+        <dependency>
+            <groupId>org.jspecify</groupId>
+            <artifactId>jspecify</artifactId>
+            <version>${jspecify.version}</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>

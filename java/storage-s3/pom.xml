@@ -71,8 +71,8 @@
             <artifactId>jackson-databind</artifactId>
             <scope>test</scope>
         </dependency>
-        <!-- Named here, or WireMock chooses them. Not in the parent's dependencyManagement: Maven 4 would impose it on
-             consumers. -->
+        <!-- Named here, or WireMock chooses them; the main code must use neither. Not in the parent's
+             dependencyManagement: Maven 4 would impose it on consumers. -->
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>

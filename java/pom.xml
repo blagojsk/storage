@@ -53,7 +53,8 @@
         <maven.compiler.release>25</maven.compiler.release>
 
         <!-- Spring is optional everywhere; these are the versions compiled against, not imposed on consumers.
-             spring-tx, slf4j and jspecify are the ones Spring Boot 4.1.2 manages: raise them with it. -->
+             spring-tx, slf4j and jspecify are the ones Spring Boot 4.1.2 manages: raise them with it. The last two hold
+             only where a module names them. -->
         <spring-boot.version>4.1.2</spring-boot.version>
         <spring-framework.version>7.0.10</spring-framework.version>
         <slf4j.version>2.0.20</slf4j.version>
