@@ -138,3 +138,12 @@ that created one on demand would make a typo in a bucket name into a new, empty,
 #### Scenario: The adapter performs no bucket-management call
 - **WHEN** `S3ObjectStorage` is used for any operation
 - **THEN** it makes no call that creates, configures or deletes a bucket, its CORS policy or a lifecycle rule
+
+### Requirement: The application decides the slf4j version (Java)
+The AWS SDK logs through `slf4j-api`; the adapter SHALL NOT use it, and its published POM SHALL name no version for a
+consumer. The consumer gets the 1.7 the SDK brings, or its own, such as Spring Boot's 2.0. The adapter's tests run on
+2.0, because WireMock needs it; 1.7 is not tested.
+
+#### Scenario: A test tool brings another version
+- **WHEN** WireMock is raised and brings another `slf4j-api` or `jspecify`
+- **THEN** the tests still run on the versions `java/pom.xml` names
