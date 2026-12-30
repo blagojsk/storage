@@ -81,7 +81,8 @@ mkdir -p logs && ./gate.sh > logs/check.log 2>&1
 - **Floors, which only go up**: Go 90% of statements per package (`golang/scripts/coverage-floor.sh`); Java 90% of lines
   and 80% of branches per module. A changed gate or floor is first seen failing on a deliberate violation.
 - staticcheck and govulncheck run at pinned versions through `go run`, never from `go.mod`.
-- A test asserts the wire, never only a round trip.
+- A test asserts the wire, never a round trip.
+- Secrets are compared in constant time (`hmac.Equal`, `crypto/subtle`, `MessageDigest.isEqual`), never with `==`.
 - Java here is plain: records, `final` parameters, no Lombok. An autoconfiguration switches on a bound property being
   non-blank, never on `@ConditionalOnProperty`, which counts a present but empty property as set.
 
@@ -97,9 +98,10 @@ mkdir -p logs && ./gate.sh > logs/check.log 2>&1
   with current master in it and the review's findings are addressed, as a merge commit. A check that could not run has
   failed: name it when you ask.
 - **GitHub runs only its security checks** (code and secret scanning, `dependency-review.yml`) and the release. They
-  must have passed at that commit too, or the maintainer names and accepts what they found: read them before you ask.
-  Dependency review sees only a version that a `pom.xml` or `go.mod` states for the package itself: not what a package
-  brings along, not what an imported BOM sets, no action and no tool of `gate.sh`.
+  must have passed at that commit too, or the maintainer names and accepts what they found: read them before you ask,
+  and name any that failed or still runs. Dependency review sees only a version that a `pom.xml` or `go.mod` states for
+  the package itself: not what a package brings along, not what an imported BOM sets, not an action (ours are pinned by
+  commit), and no tool of `gate.sh`.
 - GitHub opens a pull request by itself for a package with a known vulnerability. Its commit is a `build`, which
   releases nothing, so the raise ships with the next release. Where users cannot wait, raise it on a branch of our own
   as `fix(java)` or `fix(golang)` and close GitHub's. Every other dependency is raised by hand.
