@@ -389,6 +389,9 @@ from `java/`. Java and Go are maintained together at behavioural parity, and ver
 
 Both are on Maven Central; take `storage.version` from the latest `vX.Y.Z` release.
 
+The library logs nothing itself. The AWS SDK logs through `slf4j-api`, and your application decides its version: 1.7 as
+the SDK brings it, or the 2.0 of Spring Boot. The library's own tests run on 2.0.
+
 With both artifacts on the classpath and `storage.s3.access-key` and `storage.s3.secret-key` set, Spring Boot
 autoconfigures an S3 `ObjectStorage` (`storage.s3.endpoint`, `.region`, `.bucket`, `.presign-ttl`, `.path-style`, and
 `storage.mode`: `required` or `optional`, with the same meaning as above). Without Spring, build one with

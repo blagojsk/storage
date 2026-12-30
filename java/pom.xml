@@ -53,14 +53,13 @@
         <maven.compiler.release>25</maven.compiler.release>
 
         <!-- Spring is optional everywhere; these are the versions compiled against, not imposed on consumers.
-             spring-tx is the one Spring Boot 4.1.2 manages. -->
+             spring-tx, slf4j and jspecify are the ones Spring Boot 4.1.2 manages: raise them with it. -->
         <spring-boot.version>4.1.2</spring-boot.version>
         <spring-framework.version>7.0.10</spring-framework.version>
-
-        <awssdk.version>2.59.2</awssdk.version>
-        <!-- As Spring's current line has them; the AWS SDK's own slf4j 1.7 is too old for the test server. -->
         <slf4j.version>2.0.20</slf4j.version>
         <jspecify.version>1.0.1</jspecify.version>
+
+        <awssdk.version>2.59.2</awssdk.version>
 
         <junit.version>6.0.3</junit.version>
         <assertj.version>3.27.7</assertj.version>
@@ -89,18 +88,6 @@
                 <version>${awssdk.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
-            </dependency>
-
-            <!-- Managed, or Maven takes the versions a test dependency brings, its path in the tree being shorter. -->
-            <dependency>
-                <groupId>org.slf4j</groupId>
-                <artifactId>slf4j-api</artifactId>
-                <version>${slf4j.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.jspecify</groupId>
-                <artifactId>jspecify</artifactId>
-                <version>${jspecify.version}</version>
             </dependency>
 
             <dependency>
